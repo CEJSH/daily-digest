@@ -5,6 +5,7 @@ import { format, parseISO } from "date-fns";
 import { ko } from "date-fns/locale";
 import { TopBar, Footer, ArchiveCalendar } from "@/components/news";
 import { useDigestIndex } from "@/hooks/use-digest-index";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 import type { DigestIndexEntry } from "@/types/digest";
 
 type ViewMode = "calendar" | "list";
@@ -98,6 +99,7 @@ const ViewToggle = ({ mode, onChange }: ViewToggleProps) => {
 };
 
 const Archive = () => {
+  useDocumentTitle("지난 호 — PICKY");
   const state = useDigestIndex();
   const [mode, setMode] = useState<ViewMode>("calendar");
 
