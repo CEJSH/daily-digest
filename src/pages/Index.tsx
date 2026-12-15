@@ -10,9 +10,11 @@ import {
   Footer,
 } from "@/components/news";
 import { useDailyDigest } from "@/hooks/use-daily-digest";
+import { DEFAULT_DOCUMENT_TITLE, useDocumentTitle } from "@/hooks/use-document-title";
 import { calculateReadingTime } from "@/types/news";
 
 const Index = () => {
+  useDocumentTitle(DEFAULT_DOCUMENT_TITLE);
   const state = useDailyDigest();
 
   if (state.status === "loading") {

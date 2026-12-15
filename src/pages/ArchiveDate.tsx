@@ -13,6 +13,7 @@ import {
 } from "@/components/news";
 import { useDigestIndex } from "@/hooks/use-digest-index";
 import { useArchivedDigest } from "@/hooks/use-archived-digest";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 import { calculateReadingTime, formatReadingTimeMinutes } from "@/types/news";
 import type { DigestIndexEntry } from "@/types/digest";
 
@@ -53,6 +54,7 @@ const BackToArchive = () => (
 const ArchiveDate = () => {
   const { date = "" } = useParams<{ date: string }>();
   const indexState = useDigestIndex();
+  useDocumentTitle(`PICKY · ${date.replace(/-/g, ".")}`);
 
   const neighbors = useMemo(
     () =>
