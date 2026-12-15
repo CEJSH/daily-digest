@@ -72,7 +72,7 @@ export function ArchiveCalendar({ entries }: ArchiveCalendarProps) {
           onClick={() => canPrev && setCursor((c) => subMonths(c, 1))}
           disabled={!canPrev}
           aria-label="이전 달"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-callout-bg hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/75 transition-colors hover:bg-callout-bg hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={1.8} />
         </button>
@@ -84,7 +84,7 @@ export function ArchiveCalendar({ entries }: ArchiveCalendarProps) {
           onClick={() => canNext && setCursor((c) => addMonths(c, 1))}
           disabled={!canNext}
           aria-label="다음 달"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/60 transition-colors hover:bg-callout-bg hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/75 transition-colors hover:bg-callout-bg hover:text-foreground disabled:pointer-events-none disabled:opacity-25"
         >
           <ChevronRight className="h-4 w-4" strokeWidth={1.8} />
         </button>
@@ -95,7 +95,7 @@ export function ArchiveCalendar({ entries }: ArchiveCalendarProps) {
         {WEEKDAYS.map((w) => (
           <div
             key={w}
-            className="text-center text-[0.6875rem] font-medium tracking-[0.08em] text-foreground/45"
+            className="text-center text-xs font-medium tracking-[0.08em] text-foreground/75"
           >
             {w}
           </div>
@@ -136,7 +136,7 @@ export function ArchiveCalendar({ entries }: ArchiveCalendarProps) {
                 {dayNum}
               </span>
               {typeof entry.count === "number" && (
-                <span className="text-[0.625rem] leading-none text-accent">
+                <span className="text-xs leading-none text-accent">
                   {entry.count}
                 </span>
               )}
@@ -146,7 +146,7 @@ export function ArchiveCalendar({ entries }: ArchiveCalendarProps) {
       </div>
 
       {/* 범례 */}
-      <p className="mt-5 flex items-center justify-center gap-1.5 text-[0.6875rem] text-foreground/45">
+      <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-foreground/75">
         <span className="inline-block h-2.5 w-2.5 rounded-sm bg-callout-bg/50 ring-1 ring-inset ring-border" />
         발행된 날 · 숫자는 기사 수
       </p>
