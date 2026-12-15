@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { markIntroSeen, readIntroOpen, saveIntroOpen } from "@/lib/intro-state";
 
 const SELECTION_CRITERIA = [
   {
@@ -27,38 +28,31 @@ const SELECTION_CRITERIA = [
   },
 ];
 
-const STORAGE_KEY = "dd.v1.editorialPrinciples.collapsed";
-const LEGACY_STORAGE_KEY = "dd.editorialPrinciples.collapsed";
-const MOBILE_PREVIEW = "내일도 영향을 미칠 이슈 · 감정 자극 제외 · 중복 제외";
+const COLLAPSED_PREVIEW = "편집 원칙 · 내일도 영향을 미칠 이슈만 골랐습니다";
 
-function readInitialOpenState(): boolean {
-  if (typeof window === "undefined") return true;
-  let stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored !== "true" && stored !== "false") {
-    const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacy === "true" || legacy === "false") {
-      stored = legacy;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, legacy);
-        window.localStorage.removeItem(LEGACY_STORAGE_KEY);
-      } catch {
-        /* private mode may block writes; ignore */
-      }
-    }
+function browserStorage(): Storage | null {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
   }
-  if (stored === "true") return false;
-  if (stored === "false") return true;
-  return window.matchMedia("(min-width: 640px)").matches;
 }
 
+/**
+ * 첫 화면 소개 블록 — 에디터 노트 + 편집 원칙.
+ * 첫 방문에만 펼치고, 재방문 시 한 줄로 접어 첫 뉴스가 화면에 걸리게 한다.
+ */
 export function SelectionCriteria() {
-  const [isOpen, setIsOpen] = useState<boolean>(readInitialOpenState);
+  const [isOpen, setIsOpen] = useState<boolean>(() => readIntroOpen(browserStorage()));
+
+  useEffect(() => {
+    markIntroSeen(browserStorage());
+  }, []);
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
-    if (typeof window !== "undefined") {
-      window.localStorage.setItem(STORAGE_KEY, String(!open));
-    }
+    saveIntroOpen(browserStorage(), open);
   };
 
   return (
@@ -66,12 +60,13 @@ export function SelectionCriteria() {
       <Collapsible open={isOpen} onOpenChange={handleOpenChange}>
         <CollapsibleTrigger className="flex w-full items-start justify-between py-4 text-left">
           <span className="flex flex-col gap-1.5">
-            <span className="eyebrow text-foreground/65 transition-colors group-hover:text-foreground">
-              편집 원칙
-            </span>
-            {!isOpen && (
-              <span className="text-xs leading-relaxed text-foreground/65 sm:hidden">
-                {MOBILE_PREVIEW}
+            {isOpen ? (
+              <span className="eyebrow text-foreground/65 transition-colors group-hover:text-foreground">
+                편집 원칙
+              </span>
+            ) : (
+              <span className="text-sm leading-relaxed text-foreground/70">
+                {COLLAPSED_PREVIEW}
               </span>
             )}
           </span>
@@ -92,6 +87,10 @@ export function SelectionCriteria() {
         </CollapsibleTrigger>
 
         <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down motion-reduce:animate-none">
+          <p className="pb-6 font-serif text-lg leading-[1.6] text-foreground/85 md:text-xl">
+            클릭 수가 아니라, <span className="text-foreground">오늘 이후에도</span> 영향을 줄
+            정보만 편집했습니다. 매일 아침, 최소한으로 선별해 전합니다.
+          </p>
           <div className="grid gap-px bg-border md:grid-cols-3">
             {SELECTION_CRITERIA.map((c) => (
               <div

@@ -2,7 +2,6 @@ import {
   TopBar,
   Header,
   SelectionCriteria,
-  EditorNote,
   NewsCard,
   ClosingNote,
   TodayQuestion,
@@ -84,7 +83,6 @@ const Index = () => {
             totalReadingSeconds={totalReadingSeconds}
           />
           <SelectionCriteria />
-          <EditorNote />
 
           {hasNews ? (
             <div>
