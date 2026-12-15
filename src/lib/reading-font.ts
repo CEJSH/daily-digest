@@ -1,5 +1,5 @@
 /**
- * 독자가 고른 본문 서체(KoPub 바탕/돋움). html[data-font]로 적용하며,
+ * 독자가 고른 본문 서체 — 바탕(KoPub Batang)/돋움(Pretendard). html[data-font]로 적용하며,
  * 렌더 전 적용은 index.html pre-paint 스크립트가 같은 키로 한다.
  */
 export type ReadingFont = "batang" | "dotum";

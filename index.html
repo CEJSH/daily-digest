@@ -60,7 +60,7 @@
 
     <!--
       Reading font pre-paint: 바탕/돋움 선택을 렌더 전에 적용하고,
-      고른 서체의 woff2만 preload해 다른 서체로 그렸다가 바뀌는 깜빡임을 줄인다.
+      바탕이면 KoPub Batang woff2를 preload해 다른 서체로 그렸다가 바뀌는 깜빡임을 줄인다.
       Storage key must stay in sync with src/lib/reading-font.ts.
     -->
     <script>
@@ -69,18 +69,29 @@
         try {
           if (localStorage.getItem('dd.v1.font') === 'dotum') font = 'dotum';
         } catch (e) {}
-        if (font === 'dotum') document.documentElement.setAttribute('data-font', 'dotum');
+        if (font === 'dotum') {
+          // 돋움(Pretendard)은 쓰인 글자 묶음만 받는 dynamic subset이라 preload하지 않는다.
+          document.documentElement.setAttribute('data-font', 'dotum');
+          return;
+        }
         ['medium', 'bold'].forEach(function (w) {
           var l = document.createElement('link');
           l.rel = 'preload';
           l.as = 'font';
           l.type = 'font/woff2';
           l.crossOrigin = 'anonymous';
-          l.href = '/fonts/kopub-' + font + '-' + w + '.woff2';
+          l.href = '/fonts/kopub-batang-' + w + '.woff2';
           document.head.appendChild(l);
         });
       })();
     </script>
+
+    <!--
+      돋움 서체 Pretendard. @font-face만 담은 CSS라, 바탕을 고른 독자는
+      글꼴 파일을 받지 않는다. 돋움이면 페이지에 쓰인 글자 묶음만 받는다.
+    -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
   </head>
 
   <body>

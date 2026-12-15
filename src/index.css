@@ -1,6 +1,7 @@
 /*
-  본문 서체는 자체 호스팅한 KoPub 2.0(public/fonts)이다. @font-face는 아래에,
-  고른 서체의 woff2 preload는 index.html pre-paint 스크립트가 넣는다.
+  바탕은 자체 호스팅한 KoPub Batang(public/fonts, @font-face는 아래),
+  돋움은 Pretendard(index.html의 CDN CSS)다. 바탕 woff2 preload는
+  index.html pre-paint 스크립트가 넣는다.
 */
 
 @tailwind base;
@@ -13,7 +14,8 @@
   one accent (sienna), restrained category colors, generous whitespace.
 */
 
-/* KoPub 2.0 (한국출판인회의) — 한글 11,172자 + 라틴/문장부호로 서브셋한 woff2.
+/* 바탕: KoPub 2.0 (한국출판인회의) — 한글 11,172자 + 라틴/문장부호로 서브셋한 woff2.
+   돋움: Pretendard — index.html에서 CDN dynamic subset CSS로 불러온다.
    Medium은 일반 굵기(400)까지 맡고, semibold(600) 이상은 Bold로 간다. */
 @font-face {
   font-family: "KoPub Batang";
@@ -27,26 +29,13 @@
   font-weight: 600 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "KoPub Dotum";
-  src: url("/fonts/kopub-dotum-medium.woff2") format("woff2");
-  font-weight: 100 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: "KoPub Dotum";
-  src: url("/fonts/kopub-dotum-bold.woff2") format("woff2");
-  font-weight: 600 900;
-  font-display: swap;
-}
-
 @layer base {
   :root {
-    /* Typography tokens — KoPub 2.0. 독자가 바탕/돋움 중 하나를 골라
+    /* Typography tokens — 바탕(KoPub Batang)/돋움(Pretendard). 독자가 하나를 골라
        사이트 전체(제목·본문)를 그 서체로 읽는다. html[data-font]로 전환하며,
        키는 src/lib/reading-font.ts·index.html pre-paint 스크립트와 맞춘다. */
     --font-batang: "KoPub Batang", "AppleMyungjo", "바탕", Batang, Georgia, serif;
-    --font-dotum: "KoPub Dotum", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "맑은 고딕", system-ui, sans-serif;
+    --font-dotum: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "맑은 고딕", system-ui, sans-serif;
     --font-reading: var(--font-batang);
     --font-serif-kr: var(--font-reading);
     --font-sans-kr: var(--font-reading);
