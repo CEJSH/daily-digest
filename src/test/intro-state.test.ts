@@ -59,6 +59,16 @@ describe("intro-state", () => {
     expect(readIntroOpen(storage)).toBe(true);
   });
 
+  it("storage 읽기가 throw해도 펼친다", () => {
+    const storage = {
+      ...throwingStorage(),
+      getItem: () => {
+        throw new Error("SecurityError");
+      },
+    };
+    expect(readIntroOpen(storage)).toBe(true);
+  });
+
   it("storage가 null이면 펼친다", () => {
     expect(readIntroOpen(null)).toBe(true);
     expect(() => markIntroSeen(null)).not.toThrow();

@@ -25,7 +25,15 @@ function openFromCollapsed(value: string | null): boolean | null {
 
 export function readIntroOpen(storage: Storage | null): boolean {
   if (!storage) return true;
+  try {
+    return readStoredIntroOpen(storage);
+  } catch {
+    // 일부 웹뷰·격리된 iframe은 getItem에서도 throw한다. 페이지를 막지 않고 펼친다.
+    return true;
+  }
+}
 
+function readStoredIntroOpen(storage: Storage): boolean {
   const explicit = openFromCollapsed(storage.getItem(INTRO_COLLAPSED_KEY));
   if (explicit !== null) return explicit;
 
