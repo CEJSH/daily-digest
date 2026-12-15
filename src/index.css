@@ -1,7 +1,6 @@
 /*
-  Font CSS는 index.html의 <link rel="stylesheet">에서 직접 로드한다.
-  CSS @import는 부모 CSS 파싱 후에야 요청이 나가는 *serial* 로드라
-  FCP를 늦춤. <link>는 HTML 파싱 중 *parallel* 로드되어 빠르다.
+  본문 서체는 자체 호스팅한 KoPub 2.0(public/fonts)이다. @font-face는 아래에,
+  고른 서체의 woff2 preload는 index.html pre-paint 스크립트가 넣는다.
 */
 
 @tailwind base;
@@ -14,13 +13,43 @@
   one accent (sienna), restrained category colors, generous whitespace.
 */
 
+/* KoPub 2.0 (한국출판인회의) — 한글 11,172자 + 라틴/문장부호로 서브셋한 woff2.
+   Medium은 일반 굵기(400)까지 맡고, semibold(600) 이상은 Bold로 간다. */
+@font-face {
+  font-family: "KoPub Batang";
+  src: url("/fonts/kopub-batang-medium.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoPub Batang";
+  src: url("/fonts/kopub-batang-bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoPub Dotum";
+  src: url("/fonts/kopub-dotum-medium.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoPub Dotum";
+  src: url("/fonts/kopub-dotum-bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    /* Typography tokens — Latin display + Korean myeongjo for headlines,
-       Pretendard for body/UI. Glyph-level fallback handles mixed scripts:
-       Playfair renders Latin, Noto Serif KR fills in Hangul. */
-    --font-serif-kr: "Playfair Display", "Noto Serif KR", "Apple SD Gothic Neo", "맑은 고딕", Georgia, serif;
-    --font-sans-kr: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "맑은 고딕", system-ui, sans-serif;
+    /* Typography tokens — KoPub 2.0. 독자가 바탕/돋움 중 하나를 골라
+       사이트 전체(제목·본문)를 그 서체로 읽는다. html[data-font]로 전환하며,
+       키는 src/lib/reading-font.ts·index.html pre-paint 스크립트와 맞춘다. */
+    --font-batang: "KoPub Batang", "AppleMyungjo", "바탕", Batang, Georgia, serif;
+    --font-dotum: "KoPub Dotum", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "맑은 고딕", system-ui, sans-serif;
+    --font-reading: var(--font-batang);
+    --font-serif-kr: var(--font-reading);
+    --font-sans-kr: var(--font-reading);
 
     /* Paper & ink — neutral gray base with restrained indigo accents.
        Hue 220 is the neutral-gray reference; saturation kept low so the
@@ -164,6 +193,10 @@
     }
   }
 
+  html[data-font="dotum"] {
+    --font-reading: var(--font-dotum);
+  }
+
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans-kr);
@@ -220,7 +253,7 @@
 @layer utilities {
   /* Editorial small-caps metadata */
   .eyebrow {
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: var(--font-reading);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -238,7 +271,7 @@
   /* Pull-quote ornament — optical alignment with body left margin */
   .pull-quote::before {
     content: "“";
-    font-family: 'Noto Serif KR', Georgia, serif;
+    font-family: var(--font-reading);
     font-size: 3.5rem;
     line-height: 0.6;
     color: hsl(var(--accent));

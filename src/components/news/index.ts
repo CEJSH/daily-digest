@@ -9,4 +9,5 @@ export { TodayQuestion } from './TodayQuestion';
 export { EmptyState } from './EmptyState';
 export { Footer } from './Footer';
 export { ThemeSwitcher } from './ThemeSwitcher';
+export { FontSwitcher } from './FontSwitcher';
 export { ArchiveCalendar } from './ArchiveCalendar';

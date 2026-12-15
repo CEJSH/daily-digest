@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Logo } from "./Logo";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { FontSwitcher } from "./FontSwitcher";
 
 export function TopBar() {
   return (
@@ -13,7 +14,7 @@ export function TopBar() {
             오늘, 당신을 위한 최소한의 뉴스
           </span>
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2">
           {/* Menu — sans, 70% 농도, 트래킹 0.08em */}
           <Link
             to="/archive"
@@ -22,6 +23,7 @@ export function TopBar() {
             지난 호
           </Link>
           <span className="hidden h-4 w-px bg-border sm:inline-block" />
+          <FontSwitcher />
           <ThemeSwitcher />
         </div>
       </div>
