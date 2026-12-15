@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build-time OG image generator.
- * Reads public/daily_digest.json and renders public/og.png (1200x630)
+ * Reads the latest digest (remote VITE_DIGEST_URL, falling back to public/daily_digest.json)
+ * and renders public/og.png (1200x630)
  * via satori (JSX -> SVG) + @resvg/resvg-js (SVG -> PNG).
  *
  * Run via:   npm run generate:og
@@ -12,11 +13,11 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
+import { loadLatestDigest } from "./lib/digest-source.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = dirname(dirname(__filename));
 
-const DIGEST_PATH = join(ROOT, "public", "daily_digest.json");
 const OUT_PATH = join(ROOT, "public", "og.png");
 const FONT_CACHE_DIR = join(ROOT, "node_modules", ".cache", "og-fonts");
 const FONT_CACHE_PATH = join(FONT_CACHE_DIR, "NotoSerifKR-Bold.otf");
@@ -148,11 +149,7 @@ function buildTree({ headline, volNumber, formattedDate }) {
 }
 
 async function main() {
-  if (!existsSync(DIGEST_PATH)) {
-    throw new Error(`Digest not found at ${DIGEST_PATH}`);
-  }
-
-  const digest = JSON.parse(readFileSync(DIGEST_PATH, "utf-8"));
+  const digest = await loadLatestDigest();
   const volNumber = issueNumberFor(digest.date);
   const formattedDate = String(digest.date).replace(/-/g, ".");
   const headline =

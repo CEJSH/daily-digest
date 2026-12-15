@@ -1,25 +1,14 @@
 import { useMemo } from "react";
 import { format } from "date-fns";
-import { ko } from 'date-fns/locale';
-import { formatReadingTimeMinutes } from '@/types/news';
+import { ko } from "date-fns/locale";
+import { formatReadingTimeMinutes } from "@/types/news";
 
 interface HeaderProps {
   lastUpdatedAt: string;
-  /**
-   * 헤드라인 강조 범위. "phrase"는 "최소한의" 전체, "word"는 "최소한"만.
-   * 기본값은 기존 동작 유지를 위해 "phrase".
-   */
-  emphasisScope?: "phrase" | "word";
-  /**
-   * 이번 호의 카테고리 분포. 카운트 내림차순 정렬되어 들어옴.
-   * 비어 있으면 메타 라인 미노출.
-   */
-  categoryCounts?: Array<{ category: string; count: number }>;
-  /**
-   * 이번 호 전체 읽기 시간(초). 마스트헤드 하단에 "한 호 읽는 데
-   * 약 N분"으로 표기. 0 또는 미전달 시 미노출.
-   */
-  totalReadingSeconds?: number;
+  /** 이번 호 기사 수. 0이면 "오늘 N건" 헤드라인 대신 날짜만 노출. */
+  itemCount: number;
+  /** 이번 호 전체 읽기 시간(초). */
+  totalReadingSeconds: number;
 }
 
 function issueNumberFor(date: Date): string {
@@ -29,12 +18,11 @@ function issueNumberFor(date: Date): string {
   return String(dayOfYear).padStart(3, "0");
 }
 
-export function Header({
-  lastUpdatedAt,
-  emphasisScope = "phrase",
-  categoryCounts,
-  totalReadingSeconds,
-}: HeaderProps) {
+/**
+ * 오늘의 호 마스트헤드. 매일 오는 독자가 가장 먼저 알아야 할 것은
+ * 슬로건이 아니라 "오늘 몇 건, 몇 분"이다 — 슬로건은 TopBar 부제에 둔다.
+ */
+export function Header({ lastUpdatedAt, itemCount, totalReadingSeconds }: HeaderProps) {
   const { longDate, updatedTime, updatedDay, issueNo, yearLine } = useMemo(() => {
     const today = new Date();
     const updatedDate = new Date(lastUpdatedAt);
@@ -48,50 +36,29 @@ export function Header({
   }, [lastUpdatedAt]);
 
   return (
-    <header className="pb-10 pt-12 md:pb-14 md:pt-16">
-      <div className="mb-8 flex items-center gap-4 md:mb-10">
+    <header className="pb-6 pt-8 md:pb-8 md:pt-12">
+      <div className="mb-5 flex items-center gap-4">
         <span className="eyebrow text-accent">No. {issueNo}</span>
         <span className="h-px flex-1 bg-border" />
-        <span className="eyebrow text-foreground/65">{yearLine}</span>
+        <span className="eyebrow text-foreground/75">{yearLine}</span>
       </div>
 
-      <h1 className="font-serif text-[2.25rem] font-bold leading-[1.05] tracking-[-0.03em] md:text-[3.25rem] lg:text-[3.75rem]">
-        오늘 알아야 할<wbr /> <br className="hidden sm:block" />
-        {emphasisScope === "word" ? (
-          <>
-            <span className="text-accent-quiet">최소한</span>의 뉴스.
-          </>
-        ) : (
-          <>
-            <span className="text-accent-quiet">최소한의</span> 뉴스.
-          </>
-        )}
-      </h1>
+      <p className="font-serif text-base font-medium text-foreground/80 md:text-lg">
+        {longDate}
+      </p>
 
-      <div className="mt-8 flex flex-col gap-2 border-t border-rule pt-6 text-sm md:flex-row md:items-center md:justify-between">
-        <p className="font-serif text-base font-medium text-foreground/80 md:text-lg">
-          {longDate}
-        </p>
-        <p className="eyebrow text-foreground/65">
-          Updated {updatedDay} · {updatedTime}
-        </p>
-      </div>
-
-      {categoryCounts && categoryCounts.length > 0 && (
-        <p className="mt-3 text-xs text-foreground/65 md:text-right">
-          오늘의 비중 —{" "}
-          {categoryCounts
-            .map(({ category, count }) => `${category} ${count}`)
-            .join(" · ")}
-        </p>
+      {itemCount > 0 && (
+        <h1 className="mt-2 font-serif text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] md:text-[2.75rem]">
+          오늘 {itemCount}건,{" "}
+          <span className="text-accent-quiet">
+            {formatReadingTimeMinutes(totalReadingSeconds)}
+          </span>
+        </h1>
       )}
 
-      {typeof totalReadingSeconds === "number" && totalReadingSeconds > 0 && (
-        <p className="mt-2 text-xs text-foreground/65 md:text-right">
-          한 호 읽는 데 {formatReadingTimeMinutes(totalReadingSeconds)}
-        </p>
-      )}
-
+      <p className="mt-3 text-[0.8125rem] text-foreground/75">
+        Updated {updatedDay} · {updatedTime}
+      </p>
     </header>
   );
 }

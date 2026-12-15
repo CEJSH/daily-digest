@@ -93,6 +93,8 @@ export const DigestIndexEntrySchema = z.object({
   date: z.string().min(1),
   path: z.string().min(1),
   count: z.number().optional(),
+  // 그날 톱 기사 제목(선택). 없으면 클라이언트가 스냅샷에서 꺼낸다.
+  headline: z.string().optional(),
 });
 export type DigestIndexEntry = z.infer<typeof DigestIndexEntrySchema>;
 

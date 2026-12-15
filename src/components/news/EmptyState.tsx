@@ -6,7 +6,7 @@ export function EmptyState() {
         <h2 className="font-serif text-2xl font-bold leading-snug tracking-[-0.02em] text-foreground md:text-[1.875rem]">
           오늘은 전할 만한 새 소식이 없습니다.
         </h2>
-        <p className="mt-4 text-base text-foreground/65 md:text-[1.0625rem]">
+        <p className="mt-4 text-base text-foreground/75 md:text-[1.0625rem]">
           억지로 기사를 만들어내지 않습니다. <br className="hidden sm:block" />
           내일 아침 다시 정리해 전해드리겠습니다.
         </p>

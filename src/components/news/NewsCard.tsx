@@ -5,6 +5,7 @@ import {
   formatReadingTimeMinutes,
   getCategoryColorClass,
 } from "@/types/news";
+import { articleAnchorId } from "./IssueContents";
 
 interface NewsCardProps {
   news: NewsItem;
@@ -22,34 +23,37 @@ export function NewsCard({ news, index }: NewsCardProps) {
 
   const isLead = news.isLead === true;
 
-  // Lead는 영구 좌측 보더로 차별화, 비-Lead는 호버 시 슬라이드 affordance.
-  // 두 효과는 상호배타 — Lead는 이미 영구 시그널이 있어 호버 추가 불필요.
-  const articleAccentClass = isLead
-    ? "border-l border-l-accent-quiet pl-3 md:pl-4"
-    : "before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-px before:-translate-x-1 before:bg-accent-quiet before:opacity-0 before:transition before:duration-150 before:ease-out hover:before:translate-x-0 hover:before:opacity-100 motion-reduce:before:transition-none";
-
   const headlineSizeClass = isLead
     ? "text-[1.8rem] md:text-[2.5rem]"
     : "text-[1.5rem] md:text-[1.875rem]";
 
   return (
     <article
-      className={`group relative border-b border-border py-10 md:py-14 ${articleAccentClass}`}
+      id={articleAnchorId(index)}
+      className="scroll-mt-16 border-b border-border py-10 first:pt-8 md:py-14 md:first:pt-10"
     >
       {/* Kicker — 카테고리·읽기시간 가로 한 줄, 헤드라인 위에 위치 */}
       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 leading-none">
+        {isLead && (
+          <>
+            <span className="eyebrow rounded-sm bg-accent px-1.5 py-1 text-accent-foreground">
+              톱 기사
+            </span>
+            <span aria-hidden className="text-foreground/40">·</span>
+          </>
+        )}
         <span className="inline-flex items-center gap-1.5">
           <span
             className={`inline-block h-1.5 w-1.5 rounded-full ${dotClass}`}
             aria-hidden
           />
-          <span className="eyebrow text-foreground/70">
+          <span className="eyebrow text-foreground/80">
             {news.category}
           </span>
         </span>
-        <span aria-hidden className="text-foreground/30">·</span>
-        <span className="inline-flex items-center gap-1 text-xs text-foreground/65">
-          <Clock3 className="h-3 w-3" strokeWidth={1.5} />
+        <span aria-hidden className="text-foreground/40">·</span>
+        <span className="inline-flex items-center gap-1 text-[0.8125rem] text-foreground/75">
+          <Clock3 className="h-3.5 w-3.5" strokeWidth={1.5} />
           {formatReadingTimeMinutes(readingTime)}
         </span>
       </div>
@@ -68,7 +72,7 @@ export function NewsCard({ news, index }: NewsCardProps) {
 
       <div className="mt-6 space-y-6">
         {isLead && news.lead && (
-          <p className="font-serif text-base leading-relaxed text-foreground/65 md:text-lg">
+          <p className="font-serif text-base leading-relaxed text-foreground/75 md:text-lg">
             {news.lead}
           </p>
         )}
@@ -89,7 +93,7 @@ export function NewsCard({ news, index }: NewsCardProps) {
         </ul>
 
         {news.context && (
-          <p className="text-sm leading-relaxed text-foreground/65">
+          <p className="text-sm leading-relaxed text-foreground/75">
             {news.context}
           </p>
         )}
@@ -105,9 +109,9 @@ export function NewsCard({ news, index }: NewsCardProps) {
           href={sourceHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/link inline-flex items-center gap-1.5 text-sm text-foreground/70 transition-colors hover:text-foreground"
+          className="group/link inline-flex items-center gap-1.5 text-sm text-foreground/85 transition-colors hover:text-foreground"
         >
-          <span className="border-b border-foreground/30 pb-0.5 transition-colors group-visited/link:border-rule/40 group-hover/link:border-foreground">
+          <span className="border-b border-foreground/40 pb-0.5 transition-colors group-visited/link:border-rule/40 group-hover/link:border-foreground">
             {sourceLabel}
           </span>
           <ArrowUpRight

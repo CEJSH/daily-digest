@@ -6,6 +6,7 @@ import { ko } from "date-fns/locale";
 import {
   TopBar,
   NewsCard,
+  IssueContents,
   ClosingNote,
   TodayQuestion,
   EmptyState,
@@ -13,6 +14,7 @@ import {
 } from "@/components/news";
 import { useDigestIndex } from "@/hooks/use-digest-index";
 import { useArchivedDigest } from "@/hooks/use-archived-digest";
+import { useDocumentTitle } from "@/hooks/use-document-title";
 import { calculateReadingTime, formatReadingTimeMinutes } from "@/types/news";
 import type { DigestIndexEntry } from "@/types/digest";
 
@@ -38,7 +40,7 @@ const Shell = ({ children }: { children: React.ReactNode }) => (
 const BackToArchive = () => (
   <Link
     to="/archive"
-    className="group inline-flex items-center gap-1.5 text-sm text-foreground/65 transition-colors hover:text-foreground"
+    className="group inline-flex items-center gap-1.5 text-sm text-foreground/75 transition-colors hover:text-foreground"
   >
     <ArrowLeft
       className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
@@ -53,6 +55,7 @@ const BackToArchive = () => (
 const ArchiveDate = () => {
   const { date = "" } = useParams<{ date: string }>();
   const indexState = useDigestIndex();
+  useDocumentTitle(`PICKY · ${date.replace(/-/g, ".")}`);
 
   const neighbors = useMemo(
     () =>
@@ -90,7 +93,7 @@ const ArchiveDate = () => {
           <h1 className="mt-3 font-serif text-2xl font-bold leading-snug tracking-[-0.02em] md:text-3xl">
             해당 날짜의 다이제스트가 없습니다.
           </h1>
-          <p className="mt-4 text-sm text-foreground/65">{date}</p>
+          <p className="mt-4 text-sm text-foreground/75">{date}</p>
           <div className="mt-10">
             <BackToArchive />
           </div>
@@ -104,7 +107,7 @@ const ArchiveDate = () => {
     return (
       <Shell>
         <main className="py-32 text-center">
-          <p className="eyebrow text-foreground/65">Loading</p>
+          <p className="eyebrow text-foreground/75">Loading</p>
           <p className="mt-3 font-serif text-lg text-foreground/70">
             {longDate} 다이제스트를 불러오는 중입니다…
           </p>
@@ -121,7 +124,7 @@ const ArchiveDate = () => {
           <h1 className="mt-3 font-serif text-2xl font-bold leading-snug tracking-[-0.02em] md:text-3xl">
             다이제스트를 불러오지 못했습니다.
           </h1>
-          <p className="mt-4 text-xs text-foreground/65">
+          <p className="mt-4 text-xs text-foreground/75">
             {digestState.error.message}
           </p>
           <div className="mt-10">
@@ -164,13 +167,15 @@ const ArchiveDate = () => {
               그날의 다이제스트
             </p>
             {totalReadingSeconds > 0 && (
-              <p className="eyebrow text-foreground/65">
+              <p className="eyebrow text-foreground/75">
                 기사 {items.length}건 · 읽는 데{" "}
                 {formatReadingTimeMinutes(totalReadingSeconds)}
               </p>
             )}
           </div>
         </header>
+
+        <IssueContents items={items} />
 
         {hasNews ? (
           <div>
@@ -192,7 +197,7 @@ const ArchiveDate = () => {
               to={`/archive/${older.date}`}
               className="group flex flex-col gap-1 text-left"
             >
-              <span className="eyebrow inline-flex items-center gap-1 text-foreground/55">
+              <span className="eyebrow inline-flex items-center gap-1 text-foreground/75">
                 <ArrowLeft className="h-3 w-3" strokeWidth={1.6} /> 이전 호
               </span>
               <span className="font-serif text-base text-foreground/80 transition-colors group-hover:text-foreground">
@@ -208,7 +213,7 @@ const ArchiveDate = () => {
               to={`/archive/${newer.date}`}
               className="group flex flex-col items-end gap-1 text-right"
             >
-              <span className="eyebrow inline-flex items-center gap-1 text-foreground/55">
+              <span className="eyebrow inline-flex items-center gap-1 text-foreground/75">
                 다음 호 <ArrowRight className="h-3 w-3" strokeWidth={1.6} />
               </span>
               <span className="font-serif text-base text-foreground/80 transition-colors group-hover:text-foreground">

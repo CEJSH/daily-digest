@@ -1,8 +1,8 @@
 export { Logo } from './Logo';
 export { TopBar } from './TopBar';
 export { Header } from './Header';
-export { SelectionCriteria } from './SelectionCriteria';
-export { EditorNote } from './EditorNote';
+export { EditorialLine } from './EditorialLine';
+export { IssueContents, articleAnchorId } from './IssueContents';
 export { NewsCard } from './NewsCard';
 export { ClosingNote } from './ClosingNote';
 export { TodayQuestion } from './TodayQuestion';
